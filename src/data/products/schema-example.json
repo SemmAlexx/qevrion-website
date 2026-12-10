@@ -1,0 +1,23 @@
+{
+  "id": "schema-example",
+  "slug": "schema-example",
+  "name": "Catalog schema example",
+  "tagline": "A draft record for testing the product publishing workflow.",
+  "description": "This is illustrative development content, not an announced or available QEVRION product. It demonstrates the content schema and product detail layout. Replace it with verified product information before publication.",
+  "category": "developer",
+  "version": "0.0.0",
+  "platforms": ["Web"],
+  "features": [
+    { "title": "Structured content", "description": "An example feature for testing the product detail template." },
+    { "title": "Publication controls", "description": "Draft records are excluded from the default production build." }
+  ],
+  "screenshots": [],
+  "purchaseProviders": [],
+  "publicationStatus": "draft",
+  "featured": false,
+  "order": 100,
+  "seo": {
+    "title": "Catalog schema example — draft preview | QEVRION",
+    "description": "Illustrative development content used to test the QEVRION catalog. This record does not represent a product offering."
+  }
+}

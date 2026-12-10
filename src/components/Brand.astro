@@ -1,0 +1,8 @@
+---
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+---
+<a href="/" class:list={['brand', { 'brand-footer': footer }]} aria-label="QEVRION homepage">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 2 12 7v14l-12 7-12-7V9L16 2Z" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 7-4 7 4v8l-7 4-7-4v-8Zm7-4v8m-7-4 7 4 7-4m-7 4v8m0-8 12 7" stroke="currentColor" stroke-width="1.5"/></svg>
+  <span>QEVRION<span class="brand-dot" aria-hidden="true">✳</span></span>
+</a>

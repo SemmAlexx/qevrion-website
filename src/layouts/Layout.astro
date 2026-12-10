@@ -1,0 +1,43 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { previewDrafts } from '../lib/site';
+import { pageStructuredData, serializeJsonLd, type StructuredData } from '../lib/seo';
+import '../styles/global.css';
+import '../styles/tokens.css';
+import '../styles/cinematic.css';
+import displayFont from '../assets/fonts/cormorant-garamond-latin-400.woff2?url';
+interface Props { title?: string; description?: string; noindex?: boolean; structuredData?: StructuredData }
+const { title = 'QEVRION — Software beyond expectations.', description = 'Independent software by QEVRION. Explore AI applications, automation, web scrapers, desktop and mobile apps, SaaS products, and developer tools.', noindex = false, structuredData } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const preventIndexing = noindex || previewDrafts || !Astro.site;
+const schema = !preventIndexing && canonical && Astro.site ? structuredData ?? pageStructuredData(title, description, canonical, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07090a" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {Astro.url.pathname === '/' && <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {preventIndexing && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="QEVRION" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
+    {schema && <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />}
+  </head>
+  <body id="top" class:list={{ 'cinematic-home': Astro.url.pathname === '/' && !previewDrafts }}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {previewDrafts && <div class="preview-banner">LOCAL DRAFT PREVIEW — illustrative records are not product offerings.</div>}
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <script src="../scripts/motion.ts"></script>
+  </body>
+</html>

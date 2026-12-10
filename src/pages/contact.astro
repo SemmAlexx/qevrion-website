@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { contactEmail } from '../lib/site';
+---
+<Layout title="Contact — Let’s talk | QEVRION" description="Get in touch with QEVRION about independent software, product questions, and ideas.">
+  <section class="page-intro container"><div class="eyebrow section-number">OPEN POSSIBILITIES</div><h1>Good things start<br/><span class="accent-text">with a conversation.</span></h1><p>Product questions. Feedback. A new perspective.<br/>There’s always room for a thoughtful idea.</p></section>
+  <section class="contact-content container"><div class="contact-main"><span class="eyebrow section-number">LET’S CONNECT</span>{contactEmail ? <><h2>What’s on your mind?</h2><p>Email us about a product, share your feedback, or introduce yourself.</p><a class="contact-email" href={`mailto:${contactEmail}`}>{contactEmail} <Icon name="northeast" size={26}/></a><p class="small muted">Opens your email application. Your message is sent only when you choose to send it there.</p></> : <><h2>Our inbox is<br/>coming into orbit.</h2><p>Our public contact details are being prepared. In the meantime, explore the thinking behind QEVRION and our product universe.</p><a href="/about/" class="text-link">Get to know QEVRION <Icon name="arrow" size={18}/></a></>}</div><aside class="contact-aside"><Icon name="orbit" size={44}/><h3>Looking for product information?</h3><p>Each published product page brings its features, platform information, and available documentation together.</p><a href="/products/" class="text-link">Browse the catalog <Icon name="arrow" size={18}/></a></aside></section>
+</Layout>

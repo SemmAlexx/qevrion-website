@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+interface Props { title: string; intro: string }
+const { title, intro } = Astro.props;
+---
+<Layout title={`${title} | QEVRION`} description={intro} noindex>
+  <section class="policy-page container"><a href="/" class="text-link back-link">← QEVRION homepage</a><span class="eyebrow section-number">POLICY INFORMATION</span><h1>{title}</h1><div class="policy-status"><span class="status-light"></span> Policy being prepared</div><p class="policy-intro">{intro}</p><div class="policy-content"><slot /></div><a class="text-link" href="/contact/">Contact information <Icon name="arrow" size={18}/></a></section>
+</Layout>

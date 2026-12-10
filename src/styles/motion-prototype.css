@@ -1,0 +1,126 @@
+.motion-prototype { --prototype-stage-height: calc(100svh - var(--q-header-height)); overflow-wrap: anywhere; }
+/* Private route only: shared Milestone 1 navigation and production CSS stay intact. */
+body:has([data-motion-prototype]) { --prototype-safe-top: env(safe-area-inset-top, 0px); --prototype-safe-bottom: env(safe-area-inset-bottom, 0px); --prototype-safe-left: env(safe-area-inset-left, 0px); --prototype-safe-right: env(safe-area-inset-right, 0px); }
+body:has([data-motion-prototype]) .site-header { position: sticky; top: 0; background: var(--q-obsidian); }
+body:has([data-motion-prototype]) .header-inner { width: calc(100% - max(var(--q-gutter), var(--prototype-safe-left), var(--prototype-safe-right)) * 2); min-height: calc(var(--q-header-height) + var(--prototype-safe-top)); padding-top: var(--prototype-safe-top); }
+body:has([data-motion-prototype]) #primary-navigation ul a { display: flex; align-items: center; min-height: 44px; }
+.prototype-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding-block: 4px; }
+.prototype-intro > .story-kicker { font-size: 9px; letter-spacing: .05em; }
+.prototype-toolbar { display: flex; align-items: center; }
+.prototype-toolbar a, .prototype-toolbar button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 16px; font: 12px/1.5 var(--q-ui); color: var(--q-ivory); border: 1px solid var(--q-line); border-radius: var(--q-radius-control); background: var(--q-obsidian); }
+.prototype-sequence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prototype-stage { position: sticky; top: calc(var(--q-header-height) + var(--prototype-safe-top)); height: var(--prototype-stage-height); min-height: 0; isolation: isolate; overflow: clip; background: var(--q-obsidian); }
+.prototype-environment, .prototype-ground, .prototype-renderer, .prototype-canvas { position: absolute; inset: 0; pointer-events: none; }
+.prototype-environment { z-index: -3; }
+.prototype-environment img, .prototype-ground img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 72% center; }
+.prototype-planet-frame { position: absolute; z-index: -2; width: min(88%, 440px); aspect-ratio: 1; left: 50%; top: clamp(24px, 7svh, 80px); transform: translateX(-50%); }
+.prototype-planet-frame picture { display: contents; }
+.prototype-poster { width: 100%; height: 100%; display: block; object-fit: contain; transition: opacity var(--q-duration-handoff) var(--q-ease-handoff); }
+.prototype-renderer { z-index: -2; }
+.prototype-canvas { opacity: 0; transition: opacity var(--q-duration-handoff) var(--q-ease-handoff); }
+.prototype-stage[data-scene='ready'] .prototype-canvas { opacity: 1; }
+.prototype-stage[data-scene='ready'] .prototype-poster { opacity: 0; }
+.prototype-ground { z-index: -1; }
+.prototype-interface { position: relative; width: min(100%, 400px); margin-top: 28px; padding: 24px; border: 1px solid #a8876180; border-radius: 12px; background: #090b0ef2; transform-origin: center; }
+.prototype-interface-title { font: 400 38px/1.05 var(--q-display); color: var(--q-ivory); margin-top: 16px; }
+.prototype-interface nav { margin-top: 18px; }
+.prototype-interface a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--q-line); font: 12px/1.5 var(--q-ui); }
+.prototype-coordinate { position: absolute; left: var(--q-gutter); bottom: 16px; font: 9px/1.6 var(--q-ui); letter-spacing: .1em; color: var(--q-ivory); }
+.prototype-pause { position: absolute; left: var(--q-gutter); top: 18px; min-height: 44px; padding: 10px 18px; font: 12px/1.5 var(--q-ui); color: var(--q-ivory); background: var(--q-obsidian); border: 1px solid var(--q-line); border-radius: var(--q-radius-control); }
+.prototype-stations { width: auto; padding-inline: clamp(32px, 4.5vw, 72px) var(--q-gutter); }
+.prototype-stations article { min-height: max(440px, 68svh); padding-block: 48px; display: flex; flex-direction: column; justify-content: center; align-items: start; scroll-margin-top: calc(var(--q-header-height) + 20px); }
+.prototype-title { margin-block: 22px; font-size: clamp(38px, 4.4vw, 68px); text-wrap: balance; }
+.prototype-stations article > p:not(.story-kicker) { max-width: 380px; font-size: 14px; }
+.prototype-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-top: 22px; font-size: 12px; color: var(--q-champagne); }
+.prototype-chapter-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 28px; border-block: 1px solid var(--q-line); }
+.prototype-chapter-nav a { display: flex; gap: 12px; align-items: center; padding: 10px; min-height: 48px; font-size: 12px; color: var(--q-muted); border-radius: 6px; }
+.prototype-chapter-nav a[aria-current='step'] { color: var(--q-champagne); background: var(--q-surface); }
+@media (max-width: 900px), (max-height: 600px) {
+  .motion-prototype { --prototype-stage-height: max(320px, calc(100svh - 224px - var(--prototype-safe-top) - var(--prototype-safe-bottom))); }
+  .prototype-intro { min-height: 52px; }
+  .prototype-intro > .story-kicker { font-size: 8px; letter-spacing: .025em; }
+  .prototype-toolbar a { padding-inline: 8px; gap: 8px; font-size: 11px; white-space: nowrap; }
+  .prototype-sequence { grid-template-columns: minmax(0, 1fr); }
+  .prototype-stage { position: relative; top: auto; grid-area: 1 / 1; height: var(--prototype-stage-height); }
+  .prototype-planet-frame { width: min(76vw, 360px); left: 50%; top: 16px; }
+  .prototype-interface { width: min(100%, 400px); padding: 18px; text-align: left; }
+  .prototype-interface-title { font-size: 29px; margin-top: 12px; }
+  .prototype-interface nav { margin-top: 12px; }
+  .prototype-interface a { min-height: 44px; font-size: 11px; }
+  /* Each chapter owns a full-width, intrinsic-height page section. Only the
+     opening copy shares a grid cell with the art. Nothing pins over the text. */
+  .prototype-stations { display: contents; }
+  .prototype-stations article { min-width: 0; min-height: calc(100svh - var(--q-header-height) - var(--prototype-safe-top) - var(--prototype-safe-bottom)); padding: 32px max(var(--q-gutter), var(--prototype-safe-right)) max(32px, var(--prototype-safe-bottom)) max(var(--q-gutter), var(--prototype-safe-left)); align-items: center; text-align: center; border-bottom: 1px solid var(--q-line); scroll-margin-top: calc(var(--q-header-height) + var(--prototype-safe-top)); }
+  .prototype-stations article:first-child { grid-area: 1 / 1; z-index: 1; align-self: end; min-height: 0; padding-top: 56px; padding-bottom: max(24px, var(--prototype-safe-bottom)); border: 0; background: linear-gradient(transparent, #07090ad9 30%, var(--q-obsidian)); pointer-events: none; }
+  .prototype-stations article:first-child a { pointer-events: auto; }
+  .prototype-title { max-width: 18ch; font-size: clamp(32px, 8.6vw, 48px); margin-block: 12px; }
+  .prototype-stations article > p:not(.story-kicker) { max-width: 32ch; }
+  .prototype-action { margin-top: 16px; }
+  .prototype-pause { top: 12px; left: max(var(--q-gutter), var(--prototype-safe-left)); }
+  .prototype-coordinate { display: none; }
+  .prototype-chapter-nav { gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* A short landscape viewport needs a compact, side-by-side opening composition. */
+@media (max-height: 600px) and (min-width: 601px) {
+  body:has([data-motion-prototype]) { --q-header-height: 56px; }
+  .motion-prototype { --prototype-stage-height: max(200px, calc(100svh - 152px - var(--prototype-safe-top) - var(--prototype-safe-bottom))); }
+  .prototype-intro { min-height: 48px; }
+  .prototype-planet-frame { width: min(58svh, 36vw, 360px); left: 25%; top: 50%; transform: translate(-50%, -50%); }
+  .prototype-stations article:first-child { width: 52%; margin-left: auto; align-self: stretch; align-items: start; justify-content: center; padding-block: 12px; text-align: left; background: linear-gradient(90deg, transparent, #07090ae6 20%); }
+  .prototype-stations article:first-child .prototype-title { font-size: 28px; margin-block: 8px; }
+  .prototype-stations article:first-child > p:not(.story-kicker) { font-size: 12px; }
+  .prototype-stations article:first-child .prototype-action { margin-top: 8px; }
+}
+@media (max-width: 900px) {
+  body:has([data-motion-prototype]) .site-header[data-enhanced='true'] .navigation-shell { inset: 0; height: 100dvh; min-height: 100%; transform: none; padding: calc(var(--q-header-height) + var(--prototype-safe-top) + 12px) max(var(--q-gutter), var(--prototype-safe-right)) max(24px, var(--prototype-safe-bottom)) max(var(--q-gutter), var(--prototype-safe-left)); }
+  body:has([data-motion-prototype]) .navigation-caption { margin-top: clamp(24px, 6svh, 56px); }
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  body:has([data-motion-prototype]) #primary-navigation ul a { font-size: 20px; padding-block: 8px; }
+  body:has([data-motion-prototype]) .navigation-caption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prototype-stage { position: relative; top: auto; }
+  .prototype-poster, .prototype-canvas { transition: none; }
+  .prototype-stations article { min-height: 0; scroll-margin-top: 100px; }
+}
+
+/* UX recovery: an open dialog must be attached to the visual viewport, not
+   constrained by the sticky header's scrolling/containing block. Scoped to lab. */
+@media (max-width: 900px) {
+  body:has([data-motion-prototype]) .site-header:has(.navigation-shell[data-open='true']) {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: 1000;
+    background: var(--q-obsidian);
+  }
+  body:has([data-motion-prototype]) .site-header[data-enhanced='true'] .navigation-shell {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: calc(var(--q-header-height) + var(--prototype-safe-top) + 16px);
+    padding-bottom: max(32px, calc(var(--prototype-safe-bottom) + 20px));
+  }
+  body:has([data-motion-prototype]) .navigation-atmosphere img {
+    object-position: center bottom;
+  }
+  body:has([data-motion-prototype]) .navigation-caption {
+    margin-top: clamp(20px, 5svh, 48px);
+    padding-bottom: 16px;
+  }
+  /* Keep the first-screen composition and controls in normal, usable flow. */
+  .motion-prototype .prototype-stage {
+    min-height: 0;
+    max-width: 100%;
+  }
+  .motion-prototype .prototype-planet-frame {
+    max-width: calc(100% - 32px);
+  }
+}

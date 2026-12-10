@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import environment from '../assets/cinematic/environment.png';
+import planet from '../assets/cinematic/planet.png';
+import { showcaseItems } from '../lib/showcase';
+import type { Product } from '../lib/product-schema';
+interface Props { products: Product[]; preview?: boolean }
+const { products, preview = false } = Astro.props;
+const items = showcaseItems(products, preview);
+const hasProducts = items[0]?.kind === 'product';
+---
+<section id="showcase" class="cinematic-showcase story-container" data-showcase data-mode={hasProducts ? 'products' : 'disciplines'} aria-labelledby="showcase-title">
+  <div class="showcase-heading">
+    <div><p class="story-kicker">02 / IN OUR ORBIT</p><h2 id="showcase-title" class="story-display">{hasProducts ? 'Built for what’s next.' : 'A universe taking shape.'}</h2></div>
+    <div><p>{hasProducts ? 'Explore the details. Find your next possibility.' : 'Our product catalog is being prepared. Explore the disciplines behind QEVRION.'}</p><a href="/products/" class="text-link">View product catalog <Icon name="arrow" size={18}/></a></div>
+  </div>
+  <div class="showcase-layout">
+    <nav class="showcase-selection" aria-label={hasProducts ? 'Product selection' : 'Explore disciplines'}>
+      {items.map((item, index) => <a id={`select-${item.id}`} class="showcase-choice" href={`#panel-${item.id}`} data-showcase-select={item.id}><span class="choice-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{item.title}</span><Icon name="northeast" size={16}/></a>)}
+    </nav>
+    <div class="showcase-panels">
+      {items.map((item, index) => <article id={`panel-${item.id}`} class="showcase-panel" data-showcase-panel={item.id} data-category={item.category} aria-labelledby={`title-${item.id}`}>
+        <div class="showcase-media" style={`--preview-focus: ${30 + index % 4 * 15}%`}>
+          {item.screenshot ? <img src={item.screenshot.src} alt={item.screenshot.alt} width={item.screenshot.width} height={item.screenshot.height} loading="lazy" decoding="async" /> : <Image src={index % 2 ? planet : environment} alt="" widths={[480, 640, 1024]} sizes="(max-width: 359px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 44vw" format="webp" quality={78} loading="lazy" decoding="async" />}
+          <div class="showcase-media-caption"><span><span class="showcase-media-index">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>{item.screenshot ? 'PRODUCT PREVIEW' : 'VISUAL STUDY'}</span><button type="button" data-preview-button hidden aria-label={`Replay ${item.title} preview`}><Icon name="orbit" size={18}/> Replay preview</button></div>
+        </div>
+        <div class="showcase-copy">
+          <p class="story-kicker">{item.label}</p>
+          <h3 id={`title-${item.id}`} class="story-display">{item.title}</h3>
+          {item.status && <span class="showcase-status">{item.status}</span>}
+          <p>{item.description}</p>
+          {item.features.length > 0 && <ul class="showcase-features">{item.features.map(feature => <li><h4>{feature.title}</h4><p>{feature.description}</p></li>)}</ul>}
+          {item.price && <p class="showcase-price">{item.price}</p>}
+          <a class="button showcase-action" href={item.href}>{item.action} <Icon name="arrow" size={18}/></a>
+        </div>
+      </article>)}
+    </div>
+  </div>
+  <p class="showcase-announcement sr-only" role="status" aria-live="polite"></p>
+</section>
+<script src="../scripts/showcase.ts"></script>

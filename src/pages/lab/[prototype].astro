@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import MotionSequence from '../../components/prototype/MotionSequence.astro';
+import { previewDrafts } from '../../lib/site';
+import { visibleProducts } from '../../lib/products';
+
+export function getStaticPaths() {
+  return previewDrafts ? [{ params: { prototype: 'motion' } }] : [];
+}
+// A motion study is not a catalog publication boundary. Even in draft preview,
+// show only real public inventory, otherwise the existing discipline fallback.
+const products = visibleProducts((await getCollection('products')).map(entry => entry.data), false);
+---
+<Layout title="QEVRION — Cinematic motion study" description="An isolated Cinematic Intelligence motion study for owner review." noindex>
+  <MotionSequence products={products}/>
+</Layout>

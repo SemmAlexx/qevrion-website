@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { categories } from '../../lib/categories';
+import { visibleProducts } from '../../lib/products';
+import { previewDrafts } from '../../lib/site';
+const products = visibleProducts((await getCollection('products')).map((entry) => entry.data), previewDrafts);
+---
+<Layout title="Products — The QEVRION universe" description="Explore the QEVRION product catalog: AI, automation, web scrapers, desktop and mobile apps, SaaS, and developer tools.">
+  <section class="page-intro container"><div class="eyebrow section-number">THE PRODUCT UNIVERSE</div><h1>Find your<br/><span class="accent-text">next possibility.</span></h1><div class="intro-bottom"><p>Independent software. Purposeful ideas.<br/>Explore what’s in our orbit.</p><span class="mono small muted">SEVEN WORLDS. ONE QEVRION.</span></div></section>
+  <section class="catalog-section container" aria-label="Product catalog" data-catalog>
+    <div class="catalog-toolbar" data-catalog-controls hidden>
+      <div class="catalog-search"><Icon name="search" size={19}/><label class="sr-only" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Find your next tool…" maxlength="100" autocomplete="off" /></div>
+      <label class="catalog-sort">Sort by <select id="product-sort"><option value="featured">Featured</option><option value="name">Name: A–Z</option></select></label>
+    </div>
+    <div class="catalog-filters" role="group" aria-label="Filter products by category" data-catalog-controls hidden><button class="filter-button" type="button" data-filter="all" aria-pressed="true">All products</button>{categories.map((category) => <button type="button" class="filter-button" data-filter={category.id} aria-pressed="false">{category.name}</button>)}</div>
+    <div class="catalog-status"><p role="status" aria-live="polite" data-catalog-count>{products.length} {products.length === 1 ? 'product' : 'products'}</p><span class="mono small muted">THOUGHTFULLY BUILT. INDEPENDENTLY MADE.</span></div>
+    <div class="product-grid" data-catalog-grid>{products.map((product) => <ProductCard product={product}/>)}</div>
+    <div class="catalog-empty" data-catalog-empty hidden={products.length > 0}><div class="empty-orbit" aria-hidden="true"><Icon name="orbit" size={72}/></div><span class="eyebrow accent-text" data-empty-label>THE NEXT CHAPTER</span><h2 data-empty-title>A universe taking shape.</h2><p data-empty-description>Our product catalog is being prepared. Published products will appear here with verified features, pricing, and availability.</p><button class="text-link" data-reset-filters type="button" hidden>Clear filters <Icon name="arrow" size={16}/></button><a class="text-link" data-empty-link href="/about/">Get to know QEVRION <Icon name="arrow" size={16}/></a></div>
+    <noscript><p class="notice">The full published catalog is shown above. Enable JavaScript to use search and category filters.</p></noscript>
+  </section>
+  <section class="mini-cta container"><span class="eyebrow">CURIOSITY WELCOME</span><h2>A question? An idea?</h2><a class="text-link" href="/contact/">Let’s talk <Icon name="northeast" size={18}/></a></section>
+  <script src="../../scripts/catalog.ts"></script>
+</Layout>

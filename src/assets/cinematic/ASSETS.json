@@ -1,0 +1,30 @@
+{
+  "origin": "AI-generated illustration according to existing local provenance records; owner rights approval pending",
+  "files": [
+    {
+      "file": "environment.png",
+      "bytes": 1925385,
+      "sha256": "21d0b7237aafe90f345d1cfa235630a1b41d47fae0f747ec07942a91b91c9088"
+    },
+    {
+      "file": "foreground.png",
+      "bytes": 1516261,
+      "sha256": "3578bfa2952b2880dec2d9d0ec8b65e2a8192e7e5b4e15d76d17825d6e94a0a7"
+    },
+    {
+      "file": "planet-surface.png",
+      "bytes": 3180850,
+      "sha256": "7b95f17a21fa3840913300b363fc08f0824052abeb7fb5c7d75a32847fdf5c67"
+    },
+    {
+      "file": "planet-surface.webp",
+      "bytes": 280524,
+      "sha256": "b6a5e14bf4c24cf30e4b5f802ca0c8ff2cb64f27bea3ac574377513026b111eb"
+    },
+    {
+      "file": "planet.png",
+      "bytes": 2326514,
+      "sha256": "0df89bbd9e5bdd9001584a4cc17ca6e4cf0b3b3afb95053b176152d3aa0a83c1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { getCategory } from '../lib/categories';
+import { formatPrice } from '../lib/products';
+import type { Product } from '../lib/product-schema';
+interface Props { product: Product }
+const { product } = Astro.props;
+const category = getCategory(product.category);
+---
+<article class="product-card" data-product data-category={product.category} data-search={`${product.name} ${product.tagline} ${product.description}`.toLowerCase()} data-name={product.name} data-featured={String(product.featured)} data-order={product.order}>
+  <a href={`/products/${product.slug}/`} class="product-card-link">
+    <div class="product-card-art" data-art={product.category} aria-hidden="true"><Icon name={category.icon} size={64} /><span class="card-orbit"></span><span class="card-orbit second"></span><span class="art-label">Q / {category.number}</span></div>
+    <div class="product-card-body"><div class="product-card-meta"><span>{category.name}</span><span>{product.publicationStatus === 'draft' ? 'Draft preview' : product.publicationStatus === 'coming-soon' ? 'Coming soon' : 'Published'}</span></div><h2>{product.name} <Icon name="northeast" size={20} /></h2><p>{product.tagline}</p><div class="product-card-bottom"><span>{formatPrice(product)}</span><span>{product.platforms.join(' · ')}</span></div></div>
+  </a>
+</article>

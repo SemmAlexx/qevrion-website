@@ -1,0 +1,57 @@
+/* QEVRION 2.0 · Cinematic Intelligence. Shared primitives, independent of layout. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond-latin-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --q-obsidian: #07090a;
+  --q-surface: #111313;
+  --q-ivory: #f4f0e9;
+  --q-champagne: #f4d5ad;
+  --q-copper: #bb815b;
+  --q-muted: #b9b5ae;
+  --q-line: #36332e;
+  --q-focus: #ffe0b6;
+  --q-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --q-ui: Arial, 'Helvetica Neue', sans-serif;
+  --q-space-1: .25rem;
+  --q-space-2: .5rem;
+  --q-space-3: .75rem;
+  --q-space-4: 1rem;
+  --q-space-6: 1.5rem;
+  --q-space-8: 2rem;
+  --q-space-12: 3rem;
+  --q-space-16: 4rem;
+  --q-space-24: 6rem;
+  --q-gutter: clamp(24px, 5.5vw, 96px);
+  --q-content: 1520px;
+  --q-header-height: 92px;
+  --q-radius-control: 999px;
+  --q-duration-fast: 180ms;
+  --q-duration-ui: 320ms;
+  --q-duration-scene: 700ms;
+  --q-duration-handoff: 800ms;
+  --q-duration-nav-open: 420ms;
+  --q-duration-nav-close: 260ms;
+  --q-ease-handoff: cubic-bezier(.4, 0, .2, 1);
+  --q-ease: cubic-bezier(.22, 1, .36, 1);
+  --q-ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --q-shadow-type: 0 2px 24px #000b;
+  --q-depth-ground: 2;
+  --q-depth-copy: 3;
+  --q-depth-navigation: 60;
+}
+
+@media (max-width: 900px) {
+  :root { --q-header-height: 80px; --q-gutter: 24px; }
+}
+@media (max-width: 359px) {
+  :root { --q-gutter: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --q-duration-fast: 0ms; --q-duration-ui: 0ms; --q-duration-scene: 0ms; --q-duration-handoff: 0ms; --q-duration-nav-open: 0ms; --q-duration-nav-close: 0ms; }
+}

@@ -1,0 +1,120 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import environment from '../assets/cinematic/environment.png';
+import planet from '../assets/cinematic/planet.png';
+const pathname = Astro.url.pathname;
+const links = [{ href: '/products/', label: 'Products' }, { href: '/#universe', label: 'Universe' }, { href: '/about/', label: 'About' }];
+---
+<header class="site-header">
+  <div class="header-inner container">
+    <Brand />
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" hidden>
+      <span></span><span></span>
+    </button>
+    <div class="navigation-shell">
+      <div class="navigation-atmosphere" aria-hidden="true">
+        <Image src={environment} alt="" width={640} format="webp" quality={72} loading="lazy" decoding="async" />
+        <Image src={planet} alt="" width={640} format="webp" quality={76} loading="lazy" decoding="async" />
+      </div>
+      <nav id="primary-navigation" aria-label="Main navigation">
+        <ul>{links.map((link) => <li><a href={link.href} aria-current={link.href === '/products/' ? (pathname.startsWith('/products/') ? 'page' : undefined) : pathname === link.href ? 'page' : undefined}>{link.label}</a></li>)}</ul>
+        <a class="header-contact" href="/contact/" aria-current={pathname === '/contact/' ? 'page' : undefined}>Contact <Icon name="arrow" size={15}/></a>
+      </nav>
+      <div class="navigation-caption" aria-hidden="true"><p>A brighter<br/>digital future.</p><span>INDEPENDENT SOFTWARE. OPEN POSSIBILITIES.</span></div>
+    </div>
+  </div>
+</header>
+<!-- Initialize before main content is parsed, avoiding an expanded-menu first paint.
+     Without JavaScript the navigation remains expanded and usable. -->
+<script is:inline>
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-navigation');
+  const header = document.querySelector('.site-header');
+  const panel = document.querySelector('.navigation-shell');
+  if (toggle instanceof HTMLButtonElement && nav instanceof HTMLElement && header instanceof HTMLElement && panel instanceof HTMLElement) {
+    header.dataset.enhanced = 'true';
+    toggle.hidden = false;
+    const mobile = window.matchMedia('(max-width: 900px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const originalInert = new Map();
+    let closeTimer;
+    let artworkLoading;
+    const prepareArtwork = () => {
+      if (artworkLoading) return;
+      const images = Array.from(panel.querySelectorAll('img'));
+      images.forEach(image => { image.loading = 'eager'; });
+      artworkLoading = Promise.all(images.map(image => image.decode())).then(() => {
+        header.dataset.atmosphereReady = 'true';
+      }).catch(() => { /* Navigation must stay usable if decoration cannot load. */ });
+    };
+    const restoreBackground = () => {
+      originalInert.forEach((value, element) => { element.inert = value; });
+      originalInert.clear();
+    };
+    const focusable = () => Array.from(header.querySelectorAll('a[href], button')).filter(element => !element.hidden && element.getClientRects().length > 0 && !element.closest('[inert]'));
+    const setOpen = (open, focus = false) => {
+      clearTimeout(closeTimer);
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      open = Boolean(open && mobile.matches);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.dataset.open = String(open);
+      panel.inert = false;
+      if (open) {
+        prepareArtwork();
+        panel.hidden = false;
+        nav.hidden = false;
+        // Establish the entry state before starting the opacity/transform transition.
+        panel.getBoundingClientRect();
+        panel.dataset.open = 'true';
+        header.setAttribute('role', 'dialog');
+        header.setAttribute('aria-modal', 'true');
+        header.setAttribute('aria-label', 'Site navigation');
+        document.documentElement.dataset.navigationOpen = 'true';
+        document.querySelectorAll('main, body > footer, body > .skip-link').forEach(element => {
+          if (!originalInert.has(element)) originalInert.set(element, element.inert);
+          element.inert = true;
+        });
+        nav.querySelector('a')?.focus();
+      } else {
+        panel.dataset.open = 'false';
+        header.removeAttribute('role');
+        header.removeAttribute('aria-modal');
+        header.removeAttribute('aria-label');
+        delete document.documentElement.dataset.navigationOpen;
+        restoreBackground();
+        const hide = () => { panel.hidden = mobile.matches; nav.hidden = mobile.matches; panel.inert = false; };
+        if (wasOpen && mobile.matches && !reduced.matches) {
+          panel.inert = true;
+          // Production CSS may normalize 260ms to .26s.
+          const time = getComputedStyle(panel).getPropertyValue('--q-duration-nav-close').trim();
+          const duration = (Number.parseFloat(time) || 0) * (time.endsWith('ms') ? 1 : 1000);
+          closeTimer = setTimeout(hide, duration);
+        } else hide();
+      }
+      // Return keyboard focus without moving the page behind the overlay.
+      if (focus) toggle.focus({ preventScroll: true });
+    };
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false, true); }
+      if (event.key === 'Tab') {
+        const elements = focusable();
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    });
+    document.addEventListener('click', (event) => { if (event.target instanceof Element && !event.target.closest('.site-header')) setOpen(false); });
+    document.addEventListener('focusin', (event) => { if (event.target instanceof Element && !event.target.closest('.site-header')) setOpen(false); });
+    mobile.addEventListener('change', () => setOpen(false));
+  }
+})();
+</script>

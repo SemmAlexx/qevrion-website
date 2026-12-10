@@ -1,0 +1,52 @@
+---
+import { Image, Picture } from 'astro:assets';
+import PrototypeExperience from './PrototypeExperience';
+import ProductShowcase from '../ProductShowcase.astro';
+import Icon from '../Icon.astro';
+import environment from '../../assets/cinematic/environment.png';
+import planet from '../../assets/cinematic/planet.png';
+import foreground from '../../assets/cinematic/foreground.png';
+import type { Product } from '../../lib/product-schema';
+import '../../styles/storytelling.css';
+import '../../styles/motion-prototype.css';
+interface Props { products: Product[] }
+const { products } = Astro.props;
+const chapters = [
+  { id: 'planet', label: 'The world', title: 'Intelligence, in motion.', copy: 'A different perspective. A world of possibilities.', link: '#journey', action: 'Begin the journey' },
+  { id: 'journey', label: 'The journey', title: 'A change of perspective.', copy: 'Move closer to the ideas behind the interface. Scroll at your own pace.', link: '#interface', action: 'Into the interface' },
+  { id: 'interface', label: 'The interface', title: 'From world to workspace.', copy: 'A considered passage from the cinematic to the practical.', link: '#possibility', action: 'Discover a direction' },
+  { id: 'possibility', label: 'The possibility', title: 'Find your next possibility.', copy: 'Explore the real disciplines behind QEVRION. Our product catalog is being prepared.', link: '#showcase', action: 'Explore the showcase' },
+];
+---
+<div class="motion-prototype" data-motion-prototype data-state="static" data-paused="false">
+  <header class="prototype-intro story-container">
+    <p class="story-kicker">MOTION STUDY / OWNER REVIEW</p>
+    <div class="prototype-toolbar"><a href="/">Back to QEVRION <Icon name="arrow" size={16}/></a></div>
+  </header>
+  <section class="prototype-sequence" aria-label="Cinematic Intelligence sequence">
+    <div class="prototype-stage" role="group" aria-label="Interactive planetary view">
+      <div class="prototype-environment" aria-hidden="true"><Image src={environment} alt="" widths={[640, 1024, 1536]} sizes="(max-width:900px) 100vw, 58vw" format="webp" quality={76} loading="eager"/></div>
+      <div class="prototype-planet-frame" aria-hidden="true"><Picture src={planet} class="prototype-poster" alt="" widths={[320, 480, 800, 1254]} sizes="(min-width:601px) and (max-height:600px) 58svh, (max-width:473px) 76vw, (max-width:900px) 360px, 440px" formats={['avif']} fallbackFormat="webp" quality={82} loading="eager" fetchpriority="high" decoding="async"/></div>
+      <PrototypeExperience client:visible/>
+      <div class="prototype-ground" aria-hidden="true"><Image src={foreground} alt="" widths={[640, 1024, 1536]} sizes="(max-width:900px) 100vw, 58vw" format="webp" quality={78} loading="eager"/></div>
+      <button class="prototype-pause" type="button" data-prototype-pause aria-pressed="false" hidden>Pause sequence</button>
+      <p class="prototype-coordinate" aria-hidden="true">Q / WORLD TO WORKSPACE</p>
+    </div>
+    <div class="prototype-stations story-container">
+      {chapters.map((chapter, index) => <article id={chapter.id} data-prototype-chapter>
+        <p class="story-kicker">{String(index + 1).padStart(2, '0')} / {chapter.label.toUpperCase()}</p>
+        {index === 0 ? <h1 class="story-display prototype-title"><span class="kinetic-mask"><span data-prototype-type>{chapter.title}</span></span></h1> : <h2 class="story-display prototype-title"><span class="kinetic-mask"><span data-prototype-type>{chapter.title}</span></span></h2>}
+        <p>{chapter.copy}</p>
+        {chapter.id === 'interface' && <div class="prototype-interface">
+          <p class="story-kicker">THE QEVRION UNIVERSE</p>
+          <p class="prototype-interface-title">A world.<br/>Within reach.</p>
+          <nav aria-label="Prototype disciplines"><a href="/products/?category=ai">AI &amp; agents <Icon name="arrow" size={16}/></a><a href="/products/?category=automation">Automation <Icon name="arrow" size={16}/></a><a href="#showcase">Explore all disciplines <Icon name="arrow" size={16}/></a></nav>
+        </div>}
+        <a href={chapter.link} class="prototype-action">{chapter.action}<Icon name="arrow" size={18}/></a>
+      </article>)}
+    </div>
+  </section>
+  <nav class="prototype-chapter-nav story-container" aria-label="Motion sequence chapters">{chapters.map((chapter, index) => <a href={`#${chapter.id}`} data-prototype-nav>{String(index + 1).padStart(2, '0')}{' '}<span>{chapter.label}</span></a>)}</nav>
+  <ProductShowcase products={products}/>
+</div>
+<script src="../../scripts/prototype-bootstrap.ts"></script>

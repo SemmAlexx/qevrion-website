@@ -1,0 +1,12 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer container">
+  <div class="footer-top">
+    <div><Brand footer /><p>Independent software.<br/>Extraordinary possibilities.</p></div>
+    <nav aria-label="Footer navigation"><a href="/products/">Products</a><a href="/about/">About</a><a href="/contact/">Contact <Icon name="northeast" size={13}/></a></nav>
+    <span class="footer-statement">BUILT WITH INTENTION.<br/>MADE TO GO BEYOND.</span>
+  </div>
+  <div class="footer-bottom"><span>© {new Date().getFullYear()} QEVRION</span><nav aria-label="Legal navigation"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav><a class="back-top" href="#top">Back to top ↑</a></div>
+</footer>

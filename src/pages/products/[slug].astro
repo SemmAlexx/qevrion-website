@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { visibleProducts, formatPrice } from '../../lib/products';
+import { getCategory } from '../../lib/categories';
+import { previewDrafts } from '../../lib/site';
+import type { Product } from '../../lib/product-schema';
+import { productStructuredData } from '../../lib/seo';
+export async function getStaticPaths() {
+  const { previewDrafts } = await import('../../lib/site');
+  const products = visibleProducts((await getCollection('products')).map((entry) => entry.data), previewDrafts);
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+interface Props { product: Product }
+const { product } = Astro.props;
+const category = getCategory(product.category);
+const published = product.publicationStatus === 'published';
+---
+<Layout title={product.seo.title} description={product.seo.description} noindex={previewDrafts || !published} structuredData={Astro.site ? productStructuredData(product, new URL(`/products/${product.slug}/`, Astro.site)) : undefined}>
+  <section class="product-detail container">
+    <a href="/products/" class="text-link back-link">← All products</a>
+    <div class="product-detail-heading"><div><div class="eyebrow section-number">{category.name} <span class="muted">/ {product.publicationStatus === 'draft' ? 'DRAFT PREVIEW' : product.publicationStatus === 'coming-soon' ? 'COMING SOON' : `V${product.version ?? '—'}`}</span></div><h1>{product.name}</h1><p class="product-tagline">{product.tagline}</p><div class="platform-list">{product.platforms.map((platform) => <span>{platform}</span>)}</div></div><div class="product-detail-icon" aria-hidden="true"><Icon name={category.icon} size={92}/></div></div>
+    <div class="product-detail-layout"><div><h2>The idea</h2><p class="product-description">{product.description}</p><h2 class="features-heading">What’s inside</h2><div class="feature-list">{product.features.map((feature) => <div><Icon name="check" size={20}/><div><h3>{feature.title}</h3><p>{feature.description}</p></div></div>)}</div></div><aside class="purchase-panel" aria-label="Product availability"><span class="eyebrow">{published ? 'EXPLORE THE PRODUCT' : 'ON THE HORIZON'}</span><h2>{formatPrice(product)}</h2>{published && product.price && <p>{product.price.billing === 'one-time' ? 'One-time price.' : `Billed ${product.price.billing}.`} Final price and applicable taxes are shown by the purchase provider.</p>}{published && product.purchaseProviders.length > 0 ? <div class="purchase-links">{product.purchaseProviders.map((provider) => <a href={provider.url} class="button button-primary" target="_blank" rel="noopener noreferrer">Buy on {provider.name}<Icon name="northeast" size={18}/><span class="sr-only"> (opens in a new tab)</span></a>)}</div> : <p class="availability-note">{published ? 'Online purchase is not enabled for this product.' : product.publicationStatus === 'draft' ? 'Illustrative development record. This is not a product offering.' : 'This product is not available to purchase yet.'}</p>}{product.documentation && <a href={product.documentation} class="text-link" target="_blank" rel="noopener noreferrer">Documentation <Icon name="northeast" size={16}/><span class="sr-only"> (opens in a new tab)</span></a>}<a href="/contact/" class="text-link">Questions? Contact us <Icon name="arrow" size={16}/></a></aside></div>
+    {product.screenshots.length > 0 && <section class="screenshot-section" aria-label="Product screenshots"><h2>A closer look</h2><div class="screenshot-grid">{product.screenshots.map((screenshot) => <figure><img src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} loading="lazy" decoding="async"/><figcaption>{screenshot.alt}</figcaption></figure>)}</div></section>}
+  </section>
+</Layout>
